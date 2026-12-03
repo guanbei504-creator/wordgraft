@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordgraft — Grow Words, Grow a Tree</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-screen="title">
+<div id="stage">
+  <!-- Title / how-to-play screen: the rules, the twist and the controls, on screen. -->
+  <section id="screen-title" aria-label="Wordgraft: how to play">
+    <div class="title-wrap">
+      <p class="kicker">A WORD GAME ABOUT GROWING WORDS</p>
+      <h1>WORDGRAFT</h1>
+      <p class="tagline">Start with one seed word. Graft affixes onto it.<br>Every real word grows a new branch. Every fake word costs a shear.</p>
+      <div class="howto">
+        <div class="step"><span class="step-num">1</span><div><b>Pick an affix card</b><span>Three cards a round: prefixes like RE-, suffixes like -ER.</span></div></div>
+        <div class="step"><span class="step-num">2</span><div><b>Click a word on the tree</b><span>The affix joins that word. PLAY + -ER could grow PLAYER.</span></div></div>
+        <div class="step"><span class="step-num">3</span><div><b>Grow the tallest tree</b><span>10 rounds, 3 shears. A wrong graft prunes a branch. A word with 3 branches blooms for +40.</span></div></div>
+      </div>
+      <div class="example">PLAY &nbsp;→&nbsp; <b>PLAYER</b> &nbsp;→&nbsp; <b>PLAYERS</b>, and PLAY → <b>PLAYFUL</b> → <b>PLAYFULLY</b>. Graft onto grown words too — plurals count!</div>
+      <p class="controls">Mouse: click a card, then click a word &nbsp;·&nbsp; Keys: 1–3 pick a card, Tab picks a word, Enter grafts, S skips a hand</p>
+      <button id="start-button" type="button">🌱 &nbsp;Start growing</button>
+      <p id="title-best" class="best-line"></p>
+    </div>
+  </section>
+
+  <!-- Play screen: HUD, the tree, feedback, the graft preview and the hand. -->
+  <section id="screen-play" hidden aria-label="Wordgraft: playing">
+    <header class="hud">
+      <span class="brand">🌳 WORDGRAFT</span>
+      <span id="hud-score" class="hud-item">Score 0</span>
+      <span id="hud-round" class="hud-item">Round 1 / 10</span>
+      <span id="hud-shears" class="hud-item">Shears ✂✂✂</span>
+      <span id="hud-best" class="hud-item">Best 0</span>
+    </header>
+    <div id="tree"><svg id="branches" viewBox="0 0 1280 536" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <p id="feedback" class="feedback idle">Pick a card below, then click a word on the tree to graft it on.</p>
+    <p id="preview" class="preview">Choose one of the three affix cards, then a word on the tree.</p>
+    <div id="cards"></div>
+  </section>
+
+  <!-- End screen: the finished tree behind the season report. -->
+  <section id="screen-over" hidden aria-label="Wordgraft: season complete">
+    <div id="tree-over"><svg id="branches-over" viewBox="0 0 1280 536" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="over-panel">
+      <p class="kicker">SEASON COMPLETE</p>
+      <h2>Your tree scored</h2>
+      <p id="over-score" class="over-score">0</p>
+      <p id="over-rank" class="over-rank">Fresh Sprout</p>
+      <p id="over-blurb" class="over-blurb"></p>
+      <div class="stats">
+        <div><span>Words grown</span><b id="stat-words">0</b></div>
+        <div><span>Best graft</span><b id="stat-best-graft">—</b></div>
+        <div><span>Accuracy</span><b id="stat-accuracy">—</b></div>
+        <div><span>Height bonus</span><b id="stat-height">—</b></div>
+      </div>
+      <p id="over-best" class="best-line"></p>
+      <button id="again-button" type="button">🌱 &nbsp;Grow another tree</button>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
